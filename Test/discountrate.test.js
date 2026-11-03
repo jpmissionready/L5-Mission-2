@@ -1,5 +1,10 @@
-const request = require("supertest");                   //  Load supertest, what we use to send tests to API w/o a server started
-const app = require("../server");                       //  Load the API (empty), crashes without
+import request from 'supertest';
+import app from './app.js';
+
+import express from 'express';
+const app = express();
+
+export default app;
 
 // Supertest = https://www.npmjs.com/package/supertest 
 // JestJS = https://jestjs.io/docs/getting-started
