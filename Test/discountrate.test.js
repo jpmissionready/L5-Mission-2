@@ -22,7 +22,7 @@ describe("POST /discount", () => {
     });
 
     // Bad Input
-    // test("name",...) is one test instance / case. Added await as it's not instant (the testing)
+    // test("name",...) is one test case. Async used so we can await isnide as request isnt instant.
     test("", async () => {
         // POST to /discount with age and experience as json format
         // await the reply then store in (res)ponse
