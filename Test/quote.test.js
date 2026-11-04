@@ -23,15 +23,39 @@ describe(`Unit tests for API 3 (Convert "Car Value" and "Risk Rating" to a "Quot
     });
   });
   describe("strings are not allowed", () => {
-    it.todo(`expects "one", 3 to give an error`, () => {});
-    it.todo(`expects 6000, "three" to give an error`, () => {});
+    it.todo(`expects "one", 3 to give an error`, () => {
+      expect(() => {
+        calculateQuote({ car_value: "one", risk_rating: 3 });
+      }).toThrow();
+    });
+    it.todo(`expects 6000, "three" to give an error`, () => {
+      expect(() => {
+        calculateQuote({ car_value: 6000, risk_rating: "three" });
+      }).toThrow();
+    });
   });
   describe("negative values", () => {
-    it.todo("expects -6000, 3 to give an error", () => {});
-    it.todo("expects 6000, -3 to give an error", () => {});
+    it.todo("expects -6000, 3 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: -6000, risk_rating: 3 });
+      }).toThrow();
+    });
+    it.todo("expects 6000, -3 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 6000, risk_rating: -3 });
+      }).toThrow();
+    });
   });
   describe("null values", () => {
-    it.todo("expects null, 3 to give an error", () => {});
-    it.todo("expects 6000, null to give an error", () => {});
+    it.todo("expects null, 3 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: null, risk_rating: 3 });
+      }).toThrow();
+    });
+    it.todo("expects 6000, null to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 6000, risk_rating: null });
+      }).toThrow();
+    });
   });
 });
