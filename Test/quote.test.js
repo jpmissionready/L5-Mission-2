@@ -6,9 +6,21 @@ describe(`Unit tests for API 3 (Convert "Car Value" and "Risk Rating" to a "Quot
     });
   });
   describe("boundary cases", () => {
-    it.todo("expects 6614, 6 to give an error", () => {});
-    it.todo("expects 6614, 0 to give an error", () => {});
-    it.todo("expects 0, 3 to give an error", () => {});
+    it.todo("expects 6614, 6 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 6614, risk_rating: 6 });
+      }).toThrow();
+    });
+    it.todo("expects 6614, 0 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 6614, risk_rating: 0 });
+      }).toThrow();
+    });
+    it.todo("expects 0, 3 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 0, risk_rating: 3 });
+      }).toThrow();
+    });
   });
   describe("strings are not allowed", () => {
     it.todo(`expects "one", 3 to give an error`, () => {});
