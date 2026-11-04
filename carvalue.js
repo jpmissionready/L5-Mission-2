@@ -1,5 +1,5 @@
 const MIN_YEAR = 1900;
-const MAX_YEAR = 2100;
+const MAX_YEAR = 2026;
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 
 export function calculateCarValue(model, year) {
