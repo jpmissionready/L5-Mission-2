@@ -1,5 +1,5 @@
 describe(`Unit tests for API 3 (Convert "Car Value" and "Risk Rating" to a "Quote")`, () => {
-  it.todo("expects 6614, 5 to return 26.5, 330", () => {});
+  it.todo("expects 6614, 5 to return 27.5, 330", () => {});
   describe("boundary cases", () => {
     it.todo("expects 6614, 6 to give an error", () => {});
     it.todo("expects 6614, 0 to give an error", () => {});
