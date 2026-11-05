@@ -23,7 +23,6 @@ export function calculateDiscountRate(input)
     {
         discount = discount + 5;
     }
-
     // Negative Numbers
     if (age < 0)
     {
@@ -33,7 +32,15 @@ export function calculateDiscountRate(input)
     {
         throw new Error("ERROR: Negative value in years of experience")
     }
-
+    // Non Numbers
+    if (typeof age !== "number")
+    {
+        throw new Error("ERROR: Input is not a number")
+    }
+    if (typeof exp !== "number")
+    {
+        throw new Error("ERROR: Input is not a number")
+    }
     return {discount_rate: discount};
 }
 
