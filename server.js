@@ -1,5 +1,6 @@
 import express from "express";
 import { calculateCarValue } from "./carvalue.js";
+import { calculateQuote } from "./quote.js";
 
 const app = express();
 
@@ -10,6 +11,16 @@ app.post("/api/car-value", (req, res) => {
     const { model, year } = req.body ?? {};
     const carValue = calculateCarValue(model, year);
     res.json({ car_value: carValue });
+  } catch (error) {
+    res.status(400).json({ error: "there is an error" });
+  }
+});
+
+app.post("/api/quote", (req, res) => {
+  try {
+    const data = JSON.parse(req.body);
+    const quote = calculateQuote(data);
+    res.json(quote);
   } catch (error) {
     res.status(400).json({ error: "there is an error" });
   }
