@@ -1,55 +1,46 @@
-import request from 'supertest';
-import app from './app.js';
+import { calculateDiscountRate } from "../discountrate.js";
 
-import express from 'express';
-const app = express();
-
-export default app;
-
-// Supertest = https://www.npmjs.com/package/supertest 
-// JestJS = https://jestjs.io/docs/getting-started
-
-// Putting all of the tests under one heading group
-describe("POST /discount", () => {
-
-    /*
-    Template
-    // Good Input
-    // test("name",...) is one test case. Async used so we can await isnide as request isnt instant.
-    test("", async () => {
-        // POST to /discount with age and experience as json format
-        // await the reply then store in (res)ponse
-        const res = await request(app).post("/discount").send({ age: , experience: });
-        // Check status code
-        expect(res.statusCode).toBe();
-        // Check the reply to see if it matches what we expect
-        expect(res.body.discount_rate).toBe();
+// Valid Inputs
+describe("calculateDiscountRate : valid inputs", () => {
+  test("TestCase1: age 41, experience 11 returns 20% discount rate", () => {
+    expect(calculateDiscountRate({ age: 41, experience: 11 })).toEqual({
+      discount_rate: 20,
     });
+  });
 
-    // Bad Input
-    // test("name",...) is one test case. Async used so we can await isnide as request isnt instant.
-    test("", async () => {
-        // POST to /discount with age and experience as json format
-        // await the reply then store in (res)ponse
-        const res = await request(app).post("/discount").send({ age: , experience: });
-        // Check status code
-        expect(res.statusCode).toBe();
-        // Check for error
-        expect(res.body.error).toBe("Error");
+  test("TestCase2: age 40, experience 9 returns 15% discount rate", () => {
+    expect(calculateDiscountRate({ age: 40, experience: 9 })).toEqual({
+      discount_rate: 15,
     });
-    */
+  });
 
-    // Good Input
-    test("", async () => {
-        const res = await request(app).post("/discount").send({ age: , experience: });
-        expect(res.statusCode).toBe();
-        expect(res.body.discount_rate).toBe();
+  test("TestCase3: age 26, experience 6 returns 10% discount rate", () => {
+    expect(calculateDiscountRate({ age: 26, experience: 6 })).toEqual({
+      discount_rate: 10,
     });
+  });
 
-    // Bad Input
-    test("", async () => {
-        const res = await request(app).post("/discount").send({ age: , experience: });
-        expect(res.statusCode).toBe();
-        expect(res.body.error).toBe("Error");
+  test("TestCase4: age 26, experience 4 returns 5% discount rate", () => {
+    expect(calculateDiscountRate({ age: 26, experience: 4 })).toEqual({
+      discount_rate: 5,
     });
+  });
+
+  test("TestCase5: age 24, experience 2 returns 0% discount rate", () => {
+    expect(calculateDiscountRate({ age: 24, experience: 2 })).toEqual({
+      discount_rate: 0,
+    });
+  });
+});
+// Invalid Inputs
+describe("calculateDiscountRate : invalid inputs", () => {
+  test("TestCase6: age -30, experience -6 returns: Error", () => {
+    expect(() => calculateDiscountRate({ age: -30, experience: -6 })).toThrow();
+  });
+
+  test("TestCase7: age thirty, experience six returns: Error", () => {
+    expect(() =>
+      calculateDiscountRate({ age: "thirty", experience: "six" }),
+    ).toThrow();
+  });
 });
