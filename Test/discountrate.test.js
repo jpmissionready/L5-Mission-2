@@ -34,6 +34,6 @@ describe("calculateDiscountRate : invalid inputs", () => {
 });
 describe("calculateDiscountRate : invalid inputs", () => {
     test("TestCase5: age thirty, experience six returns: Error", () => {
-        expect(calculateDiscountRate({ age: thirty, experience: six})).toEqual({discount_rate: 0});
+        expect(calculateDiscountRate({ age: "thirty", experience: "six"})).toEqual({discount_rate: 0});
     });
 });
