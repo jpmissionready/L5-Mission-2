@@ -1,0 +1,3 @@
+function calculateQuote() {}
+
+export { calculateQuote };
