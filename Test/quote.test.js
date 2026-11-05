@@ -58,4 +58,16 @@ describe(`Unit tests for API 3 (Convert "Car Value" and "Risk Rating" to a "Quot
       }).toThrow();
     });
   });
+  describe("missing inputs", () => {
+    it.todo("expects undefined, 3 to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: undefined, risk_rating: 3 });
+      }).toThrow();
+    });
+    it.todo("expects 6000, undefined to give an error", () => {
+      expect(() => {
+        calculateQuote({ car_value: 6000, risk_rating: undefined });
+      }).toThrow();
+    });
+  });
 });
