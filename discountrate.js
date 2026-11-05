@@ -33,11 +33,11 @@ export function calculateDiscountRate(input)
         throw new Error("ERROR: Negative value in years of experience")
     }
     // Non Numbers
-    if (typeof age !== "number")
+     if (!Number.isFinite(age))
     {
         throw new Error("ERROR: Input is not a number")
     }
-    if (typeof exp !== "number")
+    if (!Number.isFinite(exp))
     {
         throw new Error("ERROR: Input is not a number")
     }
