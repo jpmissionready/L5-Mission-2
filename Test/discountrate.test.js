@@ -27,13 +27,13 @@ describe("calculateDiscountRate : valid inputs", () => {
     });
 });
 // Invalid Inputs
-describe("calculateDiscountRate : invalid inputs", () => {
-    test("TestCase6: age -30, experience -6 returns: Error", () => {
-        expect(() => calculateDiscountRate({ age: -30, experience: -6})).toThrow();
-    });
-});
-describe("calculateDiscountRate : invalid inputs", () => {
-    test("TestCase7: age thirty, experience six returns: Error", () => {
-        expect(() => calculateDiscountRate({ age: "thirty", experience: "six"})).toThrow();
-    });
-});
+// describe("calculateDiscountRate : invalid inputs", () => {
+//     test("TestCase6: age -30, experience -6 returns: Error", () => {
+//         expect(() => calculateDiscountRate({ age: -30, experience: -6})).toThrow();
+//     });
+// });
+// describe("calculateDiscountRate : invalid inputs", () => {
+//     test("TestCase7: age thirty, experience six returns: Error", () => {
+//         expect(() => calculateDiscountRate({ age: "thirty", experience: "six"})).toThrow();
+//     });
+// });

@@ -5,11 +5,12 @@ export function calculateDiscountRate(input)
     let discount = 0;
 
     // Age-related buffs. All stacking
-    if (age >= 40) // Older than 40
+    // >= is or greater than
+    if (age >= 40) 
     {   
         discount = discount + 5;
     }
-    if (age >= 25) // Older than 25
+    if (age >= 25) 
     {
         discount = discount + 5;
     }
@@ -24,3 +25,5 @@ export function calculateDiscountRate(input)
     }
     return {discount_rate: discount};
 }
+
+// Timestamp: npm test failing
