@@ -11,7 +11,7 @@ describe(`Unit tests for API 3 (Convert "Car Value" and "Risk Rating" to a "Quot
     it("expects 6614, 6 to give an error", () => {
       expect(() => {
         calculateQuote({ car_value: 6614, risk_rating: 6 });
-      }).toThrow();
+      }).toThrow("Risk rating value too high");
     });
     it("expects 6614, 0 to give an error", () => {
       expect(() => {
