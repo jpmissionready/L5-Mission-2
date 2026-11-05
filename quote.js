@@ -6,8 +6,8 @@ function calculateQuote(data) {
     throw new Error("Car value out of bounds");
   }
   if (
-    typeof data.car_value != "number" ||
-    typeof data.risk_rating != "number"
+    typeof data.car_value !== "number" ||
+    typeof data.risk_rating !== "number"
   ) {
     throw new Error("Invalid type");
   }
