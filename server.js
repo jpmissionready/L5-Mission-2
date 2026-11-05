@@ -1,5 +1,6 @@
 import express from "express";
 import { calculateCarValue } from "./carvalue.js";
+import { calculateQuote } from "./quote.js";
 import { calculateDiscountRate } from "./discountrate.js";
 
 const app = express();
@@ -17,20 +18,27 @@ app.post("/api/car-value", (req, res) => {
   }
 });
 
-// Discount Rate
-app.post ("/api/discount-rate", (req, res) => {
-  try 
-  {
-    const { age, experience } = req.body ?? {};
-    const result = calculateDiscountRate ({age: age, experience: experience});
-    res.json(result);
-  }
-  catch (error)
-  {
+// Quote
+app.post("/api/quote", (req, res) => {
+  try {
+    const data = req.body;
+    const quote = calculateQuote(data);
+    res.json(quote);
+  } catch (error) {
     res.status(400).json({ error: "there is an error" });
   }
 });
 
+// Discount Rate
+app.post("/api/discount-rate", (req, res) => {
+  try {
+    const { age, experience } = req.body ?? {};
+    const result = calculateDiscountRate({ age: age, experience: experience });
+    res.json(result);
+  } catch (error) {
+    res.status(400).json({ error: "there is an error" });
+  }
+});
 
 app.use((err, req, res, next) => {
   res.status(400).json({ error: "there is an error" });
