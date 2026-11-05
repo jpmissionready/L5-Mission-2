@@ -23,7 +23,17 @@ export function calculateDiscountRate(input)
     {
         discount = discount + 5;
     }
+
+    // Negative Numbers
+    if (age < 0)
+    {
+        throw new Error("ERROR: Negative value in age")
+    }
+    if (exp < 0)
+    {
+        throw new Error("ERROR: Negative value in years of experience")
+    }
+
     return {discount_rate: discount};
 }
 
-// Timestamp: npm test failing
