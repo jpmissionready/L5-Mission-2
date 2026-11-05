@@ -18,7 +18,7 @@ app.post("/api/car-value", (req, res) => {
 
 app.post("/api/quote", (req, res) => {
   try {
-    const data = JSON.parse(req.body);
+    const data = req.body;
     const quote = calculateQuote(data);
     res.json(quote);
   } catch (error) {
